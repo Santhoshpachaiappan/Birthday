@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sinduja 💙</title>
+
+<style>
+:root {
+  --blue: #8db5e3;
+  --dark: #315c91;
+  --light: #eaf3fc;
+  --paper: #fffdf8;
+  --pink: #f4b5c5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  color: var(--dark);
+  background-color: #dceafb;
+  background-image:
+    linear-gradient(90deg, #ffffff75 50%, transparent 50%),
+    linear-gradient(#ffffff75 50%, transparent 50%);
+  background-size: 42px 42px;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 16px;
+  text-align: center;
+}
+
+section.active {
+  display: flex;
+  animation: fadeIn .7s ease;
+}
+
+.container {
+  width: min(750px, 100%);
+  margin: auto;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  margin: 20px 0;
+  font-style: italic;
+}
+
+h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.subtitle {
+  margin: 15px auto 25px;
+  max-width: 550px;
+}
+
+.tag {
+  font: bold 12px Arial;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+button {
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  background: var(--dark);
+  color: white;
+  cursor: pointer;
+  margin: 12px 5px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  background: #497cb7;
+}
+
+.secondary {
+  background: white;
+  color: var(--dark);
+  border: 1px solid var(--blue);
+}
+
+/* Envelope */
+
+.envelope {
+  width: min(320px, 85vw);
+  height: 205px;
+  margin: 40px auto;
+  background: #e7f0fa;
+  border: 2px solid #bfd3e9;
+  border-radius: 8px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 15px 30px #315c9125;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d3e4f6;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: .8s;
+  z-index: 3;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope-letter {
+  position: absolute;
+  background: white;
+  inset: 25px 25px 10px;
+  display: grid;
+  place-items: center;
+  font-style: italic;
+  font-size: 22px;
+  transition: .8s;
+}
+
+.envelope.open .envelope-letter {
+  transform: translateY(-100px);
+}
+
+.seal {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #e88fa5;
+  color: white;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  font-size: 23px;
+}
+
+/* Cards */
+
+.card {
+  background: var(--paper);
+  border: 1px solid #c8daed;
+  border-radius: 18px;
+  padding: 35px 25px;
+  box-shadow: 0 15px 40px #315c9120;
+  position: relative;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed #b6cce5;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Birthday cake */
+
+.cake {
+  font-size: 110px;
+  margin: 25px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-9px); }
+}
+
+/* Letter */
+
+.letter {
+  text-align: justify;
+  font-size: 18px;
+  line-height: 1.9;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.letter h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.letter p {
+  text-align: justify;
+  margin-bottom: 20px;
+  line-height: 1.9;
+}
+
+.signature {
+  text-align: right;
+  font-size: 24px;
+  font-style: italic;
+  margin-top: 25px;
+  line-height: 1.6;
+}
+
+/* Reasons */
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.reason {
+  padding: 18px;
+  background: #edf5fd;
+  border: 1px solid #c9dbee;
+  border-radius: 14px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+.reason strong {
+  display: block;
+  margin-bottom: 8px;
+  font: bold 12px Arial;
+  letter-spacing: 1px;
+}
+
+/* Gallery */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 30px auto;
+}
+
+.photo {
+  background: white;
+  padding: 10px 10px 18px;
+  box-shadow: 0 8px 20px #315c9125;
+  transform: rotate(-2deg);
+  transition: .3s;
+}
+
+.photo:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.photo:hover {
+  transform: scale(1.05) rotate(0);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: #dceafb;
+  display: block;
+}
+
+.photo label {
+  display: block;
+  margin-top: 12px;
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* Decorative scrapbook */
+
+.decoration {
+  width: 75px;
+  position: absolute;
+  pointer-events: none;
+}
+
+.decoration.left {
+  top: 20px;
+  left: 15px;
+}
+
+.decoration.right {
+  bottom: 20px;
+  right: 15px;
+}
+
+/* Music */
+
+.music {
+  background: #edf5fd;
+  border: 1px solid #c5d8eb;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 450px;
+  margin: 25px auto;
+}
+
+.music button {
+  background: var(--dark);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.music-status {
+  font-size: 13px;
+  margin-top: 12px;
+  color: #718daf;
+}
+
+/* Floating hearts */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 6s linear forwards;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  margin-top: 30px;
+  font: 11px Arial;
+  letter-spacing: 2px;
+  color: #718daf;
+}
+
+@media(max-width: 550px) {
+  .reasons, .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .letter {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .card {
+    padding: 30px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: WELCOME -->
+
+<section class="active" id="welcome">
+<div class="container">
+
+  <div class="tag">A LITTLE SURPRISE FOR YOU</div>
+
+  <h1>You've got a mail!</h1>
+
+  <p class="subtitle">
+    A little something has arrived for
+    <br><strong>Sinduja 💙</strong>
+  </p>
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="envelope-letter">
+      To my favourite person ♡
+    </div>
+    <div class="seal">♥</div>
+  </div>
+
+  <p>Tap the envelope to open your surprise</p>
+
+  <button onclick="openLetter()">OPEN MY LETTER ✉</button>
+
+  <footer>DECEMBER 13 · YOUR SPECIAL DAY</footer>
+
+</div>
+</section>
+
+
+<!-- PAGE 2: BIRTHDAY CAKE -->
+
+<section id="cakePage">
+<div class="container">
+
+  <div class="tag">HAPPY BIRTHDAY</div>
+
+  <h1>Make a wish, Sinduja!</h1>
+
+  <p class="subtitle">
+    Close your eyes and make your sweetest wish.
+  </p>
+
+  <div class="cake" id="cake">🎂🕯️</div>
+
+  <button onclick="blowCandles()" id="blowButton">
+    BLOW THE CANDLES ✨
+  </button>
+
+  <p id="wishMessage"></p>
+
+  <button onclick="go('letterPage')">
+    CONTINUE →
+  </button>
+
+</div>
+</section>
+
+
+<!-- PAGE 3: LETTER -->
+
+<section id="letterPage">
+<div class="container">
+
+  <div class="tag">A LETTER FROM MY HEART</div>
+
+  <div class="card">
+
+    <div class="letter">
+
+      <h2>My dearest Sinduja,</h2>
+
+      <p>
+        Happy Birthday, Sindujaaa!!! 💙
+      </p>
+
+      <p>
+        Enaku theriyathu en life la December 13th evlo important day va irukum nu, en na inniku unoda birthday!!
+        Last year unoda birthday ku naa anga iruthen. Una surprise panna poren nu romba romba excited ah iruthen.
+        En life la naa ethukum avlo excited ah iruthathu illa. Appo dhaan I realised enaku una evlo pudikum nu.
+      </p>
+
+      <p>
+        I am very lucky. Nee en life la vantha aprm naa oru different ana person ah change ana mathiri iruthuchi.
+        Nalla positive ah change aanen.
+
+        Every day unoda voice ah kekurathu, un smile ah paakurathu — atha actually enoda daily life oda goal nu
+        kuda vachiko. Unoda smile ah pathale en heart la romba light ah aagidum. I don't know how.
+      </p>
+
+      <p>
+        I love you so much, Sinduja. Enaku unkuda unoda birthday celebrate pannanum iruku, but mudiyala.
+        But kandipa next year we can celebrate.
+
+        Enjoy your day with your friends and family. I want to spend my entire life with you.
+
+        Be positive, confident. Unala ellam panna mudiyum. Epayume naa unkudave irupen.
+        Sending my hugs and kisses.
+      </p>
+
+      <p>
+        I only want one thing in life: to see you happy.
+      </p>
+
+      <p>
+        Piranthathirku nandrii!!!
+      </p>
+
+      <div class="signature">
+        with love,<br>
+        Your Tomato ♥
+      </div>
+
+    </div>
+
+  </div>
+
+  <button onclick="go('reasonsPage')">
+    NEXT: 10 REASONS →
+  </button>
+
+</div>
+</section>
+
+
+<!-- PAGE 4: TEN REASONS -->
+
+<section id="reasonsPage">
+<div class="container">
+
+  <div class="tag">LITTLE THINGS ADD UP TO EVERYTHING</div>
+
+  <h1>10 Things I Love About You</h1>
+
+  <div class="reasons">
+
+    <div class="reason">
+      <strong>01 · YOUR SMILE</strong>
+      Unoda smile ah pathale pothum intha world la ye naa dha happiest person.
+    </div>
+
+    <div class="reason">
+      <strong>02 · YOUR HEART</strong>
+      Nee romba kind yaraiyum hurt panna mata.You are true soul.
+    </div>
+
+    <div class="reason">
+      <strong>03 · YOUR CONFIDENT</strong>
+      Training days apo laa nee mattum dha confident ah bayapudama pesuva,athu enaku romba pudikum.
+    </div>
+
+    <div class="reason">
+      <strong>04 · CARING FOR ME</strong>
+      Nee enaku care pannum bothu la I feel very special theriyuma.
+    </div>
+
+    <div class="reason">
+      <strong>05 · YOUR UNDERSTANDING</strong>
+      Nee matha girls mathiri illa nee nalla understanding ah irupa,ethachum na sonna purijipa nalla.
+    </div>
+
+    <div class="reason">
+      <strong>06 · YOUR VOICE</strong>
+       Actually enaku un voice romba pudikum nee call la hello nu sonna odane naa inga blush aaga start panniduven.
+    </div>
+
+    <div class="reason">
+      <strong>07 · YOUR DREAMS</strong>
+       Unaku life la ethachum pannanum nu oru dream iruku work for it defintely nee ethachum perusa achieve pannuva.
+    </div>
+
+    <div class="reason">
+      <strong>08 · YOUR TEASING</strong>
+      Nee summa summa ena tease pannite pannitu nalla laugh pannuva,nee ena 1000 times kuda tease pannalam antha laugh ku totally worth it.
+    </div>
+
+    <div class="reason">
+      <strong>09 · OUR CHILDISHNESS</strong>
+      Nee sila time childish ah behave pannuva vera yarachum ponnnuga apdi panna tension dha agum ana nee pannum pothu romba cute ah irupa.
+    </div>
+
+    <div class="reason">
+      <strong>10 · SIMPLY YOU</strong>
+      You're special just as you are.
+    </div>
+
+  </div>
+
+  <button onclick="go('memoriesPage')">
+    OUR MEMORIES →
+  </button>
+
+</div>
+</section>
+
+
+<!-- PAGE 5: MEMORIES GALLERY -->
+
+<section id="memoriesPage">
+<div class="container">
+
+  <div class="tag">LITTLE MOMENTS, FOREVER FAVOURITES</div>
+
+  <h1>Our Memories</h1>
+
+  <p>
+    Add your favourite photographs to these
+    scrapbook frames.
+  </p>
+
+  <div class="gallery">
+
+    <div class="photo">
+      <img src="images/photo1.jpg" alt="Memory 1"
+           onerror="this.src='images/flowers.png'">
+      <label>My favourite memory ♡</label>
+    </div>
+
+    <div class="photo">
+      <img src="images/photo2.jpg" alt="Memory 2"
+           onerror="this.src='images/flowers.png'">
+      <label>A moment to remember</label>
+    </div>
+
+    <div class="photo">
+      <img src="images/photo3.jpg" alt="Memory 3"
+           onerror="this.src='images/flowers.png'">
+      <label>My favourite smile</label>
+    </div>
+
+    <div class="photo">
+      <img src="images/photo4.jpg" alt="Memory 4"
+           onerror="this.src='images/flowers.png'">
+      <label>Forever special 💙</label>
+    </div>
+
+  </div>
+
+  <button onclick="go('finalPage')">
+    ONE LAST SURPRISE →
+  </button>
+
+</div>
+</section>
+
+
+<!-- PAGE 6: FINAL SURPRISE -->
+
+<section id="finalPage">
+<div class="container">
+
+  <div class="tag">JUST FOR YOU, SINDUJA</div>
+
+  <h1>You Make Life Sweeter!</h1>
+
+  <div class="card">
+
+    <div style="font-size:65px">💙🌷🎀</div>
+
+    <h2>Happy Birthday, Sinduja!</h2>
+
+    <p>
+      I hope your day is as lovely, gentle
+      and wonderful as you are.
+
+      Here's to more smiles, more memories
+      and more reasons to celebrate you.
+
+      You deserve the world ❤️ and  me too😅
+        </p>
+
+    <h3 style="margin-top:25px">
+      DECEMBER 13 · YOUR SPECIAL DAY
+    </h3>
+
+  </div>
+
+  <!-- MUSIC PLAYER -->
+
+  <div class="music">
+
+    <h2>One Surprise ♫</h2>
+
+    <p>My Fav music of all time 💙</p>
+
+    <button id="playButton" onclick="toggleMusic()">
+      ▶ PLAY MUSIC
+    </button>
+
+    <p class="music-status" id="musicStatus">
+      Press play to listen to our song.
+    </p>
+
+    <audio id="birthdayAudio" preload="metadata">
+      <source src="music/birthday.mp3" type="audio/mpeg">
+      Your browser does not support audio.
+    </audio>
+
+  </div>
+
+  <button onclick="celebrate()">
+    SEND A SKY FULL OF HEARTS 💙
+  </button>
+
+  <footer>MADE WITH LOVE, JUST FOR SINDUJA</footer>
+
+</div>
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function go(id) {
+
+  document.querySelectorAll("section")
+    .forEach(section => {
+      section.classList.remove("active");
+    });
+
+  document.getElementById(id)
+    .classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// OPEN ENVELOPE
+
+function openLetter() {
+
+  document.getElementById("envelope")
+    .classList.add("open");
+
+  setTimeout(() => {
+    go("cakePage");
+  }, 900);
+
+}
+
+
+// BIRTHDAY CAKE
+
+function blowCandles() {
+
+  document.getElementById("cake")
+    .innerHTML = "🎂✨";
+
+  document.getElementById("wishMessage")
+    .innerText =
+    "Your wish is sent to the stars! Happy Birthday Sinduja! 💙";
+
+  document.getElementById("blowButton")
+    .innerText = "WISH SENT 💙";
+
+  celebrate();
+
+}
+
+
+// PLAY AND PAUSE MUSIC
+
+const birthdayAudio =
+  document.getElementById("birthdayAudio");
+
+const playButton =
+  document.getElementById("playButton");
+
+const musicStatus =
+  document.getElementById("musicStatus");
+
+function toggleMusic() {
+
+  if (birthdayAudio.paused) {
+
+    birthdayAudio.play()
+      .then(() => {
+
+        playButton.innerHTML = "⏸ PAUSE MUSIC";
+        musicStatus.innerText = "Now playing our little soundtrack 💙";
+
+      })
+      .catch(() => {
+
+        musicStatus.innerText =
+          "Unable to play music. Please check music/birthday.mp3";
+
+      });
+
+  } else {
+
+    birthdayAudio.pause();
+
+    playButton.innerHTML = "▶ PLAY MUSIC";
+
+    musicStatus.innerText = "Music paused 💙";
+
+  }
+
+}
+
+
+// UPDATE BUTTON WHEN SONG FINISHES
+
+birthdayAudio.addEventListener("ended", function() {
+
+  playButton.innerHTML = "▶ PLAY MUSIC";
+
+  musicStatus.innerText = "Song finished. Play it again? 💙";
+
+});
+
+
+// UPDATE BUTTON IF MUSIC IS PAUSED
+
+birthdayAudio.addEventListener("pause", function() {
+
+  if (birthdayAudio.currentTime > 0 &&
+      !birthdayAudio.ended) {
+
+    playButton.innerHTML = "▶ PLAY MUSIC";
+
+  }
+
+});
+
+
+// FLOATING HEARTS
+
+function celebrate() {
+
+  const symbols = ["💙", "♡", "🌸", "✨", "🎀"];
+
+  for (let i = 0; i < 30; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerText =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+      (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+      (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+
+  }
+
+}
+
+
+// OCCASIONAL FLOATING DECORATIONS
+
+setInterval(() => {
+
+  if (Math.random() > 0.5) {
+    celebrateOne();
+  }
+
+}, 4500);
+
+
+function celebrateOne() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerText = "💙";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize = "20px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+
+}
+
+</script>
+
+</body>
+</html>
